@@ -27,6 +27,7 @@ below and under [Intentional divergences](#intentional-divergences).
 | Fetch organisation options | `fetch_org_options()` | `fetch_org_options()` |
 | Fetch profiles (auto-paginating) | `fetch_profiles()` | `fetch_profiles()` |
 | Fetch a single profile by id | `fetch_profile()` | `fetch_profile()` |
+| Helper endpoint defaults | R 0.3.0: v2 | Python 0.5.1: unversioned |
 | Flatten a profile into a table row |  | `flatten_profile()` |
 
 ## Sandbox
@@ -84,6 +85,10 @@ Streamlit is a Python framework with no R counterpart. See the
 These are the only differences in the public surface, and each exists for a
 concrete reason:
 
+- **Helper endpoint defaults differ by release.** R 0.3.0 uses v2 for user-info,
+  Registration helpers, and AMS mapping. Python 0.5.1 keeps unversioned defaults.
+  Generic `make_request()` calls in both languages use the supplied path; see
+  [R 0.3.0 migration](rest-api.md#r-030-api-v2-migration).
 - **`global_wrapper()` is R-only.** It evaluates a code block in R's global
   environment so top-level objects are reachable from the `server` function — an
   R Shiny scoping concern. In Shiny for Python a module-level assignment is

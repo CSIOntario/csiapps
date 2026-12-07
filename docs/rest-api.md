@@ -20,6 +20,37 @@ production browser.
     the dedicated [Sandbox mode](sandbox.md) article for the full local
     workflow.
 
+## R 0.3.0 API v2 migration
+
+R 0.3.0 uses v2 endpoints for authentication user-info reads, organisation and
+profile helpers, and `fetch_ams_mapping()`. Python 0.5.1 retains its unversioned
+helper defaults. In either language, generic `make_request()` calls use the
+endpoint supplied by the application and do not rewrite legacy paths.
+
+For an R app migrating its Warehouse calls, use:
+
+| Operation | Endpoint |
+|---|---|
+| Read source metadata and schema | `GET api/warehouse/v2/data-sources/{uuid}/` |
+| Submit records through primary ingestion | `POST api/warehouse/v2/ingestion/primary/` |
+| Retrieve records with pagination | `GET api/warehouse/v2/data-records/` with `source_uuid` |
+
+The source UUID, primary-ingestion payload, and pagination handling remain
+compatible. The intended user needs an active enrollment, a valid acting
+profile, and graph-based grants for the datasource and subject population.
+The relevant datasource actions are `list` for discovery, `view` for schema
+reads, `record:bulk_create` for primary ingestion, and `record:list` for the
+paginated records list. Record detail retrieval additionally needs `record:view`.
+Registration Profile `view` must cover the subjects through the same effective
+group as the datasource authority.
+
+An empty v2 collection or a detail 404 can indicate insufficient effective
+access even when the unversioned endpoint works. Staff status and legacy global
+access alone do not grant v2 Warehouse permissions. Confirm the source grants
+and an in-scope test subject, then validate the complete round-trip with the
+same account before publishing an app's new manifest. See the
+[R 0.3.0 release notes](release-notes.md#r-030).
+
 ## Authorization status
 
 The simplest endpoint is `/api/csiauth/me/`, which reports the authenticated

@@ -1,5 +1,44 @@
 # Release notes
 
+## R 0.3.0
+
+Released December 7, 2026 as [GitHub release v0.3.0](https://github.com/CSIOntario/csiapps-r/releases/tag/v0.3.0).
+The release tag and `main` point to the exact staging commit validated in both
+R canaries: `e924260062c991d528b4b3fd9ab570b7ca6e0f4a`.
+
+### CSI API v2 migration
+
+- Organisation and profile helpers use the v2 Registration API; profile detail
+  requests include the trailing slash.
+- Authentication user-info reads use `api/csiauth/v2/me/`.
+- `fetch_ams_mapping()` uses the v2 Warehouse records endpoint.
+- The sandbox accepts v2 Warehouse routes and retains legacy aliases.
+- `make_request()` continues to use the endpoint supplied by the application;
+  upgrading the package does not rewrite an app's legacy request strings.
+
+V2 Warehouse access requires the intended acting profile, an active enrollment,
+and datasource and subject permissions. Legacy global access and Django staff
+status alone do not provide v2 access. An inaccessible source can be absent from
+listings and return 404 on a detail request. Review the
+[R 0.3.0 migration guidance](rest-api.md#r-030-api-v2-migration) before upgrading.
+
+### Validation and app upgrades
+
+R CMD check passed on Linux, macOS, and Windows with current R and on Linux with
+the previous R minor. The maintainer confirmed both deployed R Shiny and R
+Quarto canaries showed the exact release commit and passed all required live
+checks, including the Warehouse round-trip.
+
+Pin an application to the release tag when it is ready to upgrade:
+
+```r
+remotes::install_github("CSIOntario/csiapps-r", ref = "v0.3.0")
+```
+
+Validate each app's API calls and v2 grants before regenerating and publishing
+its manifest. Existing deployed apps keep their current pins until deliberately
+updated; the canaries continue tracking exact staging commits through automation.
+
 ## Python 0.5.1
 
 Released November 14, 2026. Available on
