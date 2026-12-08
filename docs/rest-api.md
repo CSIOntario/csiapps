@@ -65,6 +65,10 @@ cleared. Other 403 responses, including active-profile and permission denials,
 preserve the session. Framework wrappers then offer sign-in recovery; scripts
 must obtain a valid token before retrying.
 
+Set `CSIAPPS_INSTITUTE` in the process environment before starting your app or
+script. For example, run `export CSIAPPS_INSTITUTE=csiontario` in your local
+shell. The setting must match the institute that issued your credentials.
+
 | Institute value | Display name | API host |
 |---|---|---|
 | `csipacific` | CSI Pacific | `https://apps.csipacific.ca` |
@@ -77,8 +81,6 @@ that service is available will fail only when a live request is attempted.
 === "R"
 
     ```r
-    set_institute("csiontario")   # also "csiatlantic"; "csipacific" is the default
-
     result <- make_request(
       endpoint = "api/csiauth/me/",
       sandbox  = FALSE            # /me is not emulated; it needs the real API
@@ -88,8 +90,6 @@ that service is available will fail only when a live request is attempted.
 === "Python"
 
     ```python
-    csiapps.set_institute("csiontario")   # also "csiatlantic"; "csipacific" is the default
-
     result = csiapps.make_request(
         "api/csiauth/me/",
         sandbox=False,            # /me is not emulated; it needs the real API
@@ -117,8 +117,6 @@ ready for a select input.
 === "R"
 
     ```r
-    set_institute("csiontario")
-
     orgs <- fetch_org_options(sandbox = FALSE)
     # list(list(label = "CSI Ontario", value = 1L), ...)  -> selectInput() choices
     ```
@@ -126,8 +124,6 @@ ready for a select input.
 === "Python"
 
     ```python
-    csiapps.set_institute("csiontario")
-
     orgs = csiapps.fetch_org_options(sandbox=False)
     # {1: "CSI Ontario", ...}  -> ui.input_select(choices=...) directly
     ```

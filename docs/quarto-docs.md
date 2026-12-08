@@ -21,17 +21,20 @@ Install the matching language adapter:
 === "R"
 
     ```r
-    remotes::install_github("CSIOntario/csiapps-r")
+    remotes::install_github("CSIOntario/csiapps-r", ref = "v0.3.1")
     ```
 
 === "Python"
 
     ```bash
-    pip install 'csiapps[quarto]'
+    pip install 'csiapps[quarto] @ git+https://github.com/CSIOntario/csiapps-py.git@v0.6.1'
     ```
 
-The R Quarto adapter requires `csiapps` 0.2.0 or newer. The unpinned command
-above installs the latest version. Quarto 1.9 or newer is also required.
+The environment-configured Quarto shell requires extension 0.1.3 and
+`csiapps` R 0.3.1 or Python 0.6.1, or newer versions of each. The Python example
+installs from the GitHub release tag. When 0.6.1 is available in your package
+index, you can also install it with `pip install 'csiapps[quarto]==0.6.1'`.
+Quarto 1.9 or newer is required.
 
 ## Starting document
 
@@ -61,7 +64,6 @@ server: shiny
 filters:
   - csiapps
 csiapps:
-  institute: csiontario
   auth: csi
 ---
 ```
@@ -133,7 +135,6 @@ R and Python.
     filters:
       - csiapps
     csiapps:
-      institute: csiontario
       auth: csi
     ---
 
@@ -148,7 +149,6 @@ R and Python.
     library(shiny)
     library(csiapps)
 
-    set_institute("csiontario")
     check_secrets()
 
     # Seed local data only in sandbox mode.
@@ -203,7 +203,6 @@ R and Python.
     filters:
       - csiapps
     csiapps:
-      institute: csiontario
       auth: csi
     ---
 
@@ -216,8 +215,6 @@ R and Python.
     import csiapps
     from csiapps.quarto import quarto_setup
 
-    csiapps.set_institute("csiontario")
-    csiapps.check_secrets()
     quarto_setup()
 
     # Seed local data only in sandbox mode.
@@ -227,6 +224,8 @@ R and Python.
 
     if get_current_session() is not None:
         from shiny.express import input
+
+        csiapps.check_secrets()
 
         @render.ui
         def athlete_panel():
@@ -265,6 +264,7 @@ warehouse data in the local process.
 
     ```text
     CSIAPPS_ENV=sandbox
+    CSIAPPS_INSTITUTE=csiontario
     CSIAPPS_ACCESS_TOKEN=your-dev-access-token
     ```
 
@@ -274,6 +274,7 @@ warehouse data in the local process.
 
     ```bash
     export CSIAPPS_ENV=sandbox
+    export CSIAPPS_INSTITUTE=csiontario
     export CSIAPPS_ACCESS_TOKEN=your-dev-access-token
     ```
 
@@ -293,11 +294,12 @@ run the Shiny server or the CSI wrapper.
 
 ## Production configuration
 
-After the document works in sandbox mode, set these values as secret deployment
-environment variables:
+After the document works in sandbox mode, set these deployment environment
+variables. Use the institute that issued the OAuth client credentials.
 
 ```text
 CSIAPPS_ENV=production
+CSIAPPS_INSTITUTE=csiontario
 CSIAPPS_CLIENT_ID=...
 CSIAPPS_CLIENT_SECRET=...
 CSIAPPS_REDIRECT_URI=https://your-quarto-document.example/
@@ -316,7 +318,7 @@ On Posit Connect Cloud:
 1. Publish `index.qmd` as the primary file.
 2. Include `_extensions/csiapps` and, for R, `server.R` and `manifest.json`; for
    Python, include `requirements.txt`.
-3. Add the production variables above as secret environment variables.
+3. Add the production variables above in the content’s Variables settings.
 4. Register the final public URL with CSIAPPS and republish after configuration.
 5. Enable **Public Access** so visitors can reach the CSI sign-in shell. CSI
    authentication still protects the document itself.

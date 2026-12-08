@@ -109,11 +109,10 @@ receive a version tag.
         you are validating the wrong code. Set `CSIAPPS_SRC=""` deliberately
         when you *do* want to test the installed release.
 
-    Run the sandbox gate. It is fast, uses no credentials or environment
-    variables, and makes no network requests. All checks must PASS and exit 0:
+    Run the sandbox gate. It is fast, uses the local institute setting and makes no network requests. All checks must PASS and exit 0:
 
     ```bash
-    Rscript selftest.R
+    CSIAPPS_INSTITUTE=csiontario Rscript selftest.R
     ```
 
 === "Python"
@@ -134,12 +133,11 @@ receive a version tag.
     `csiapps: <version> (local editable)`. On a deployed Git install they report
     the requested ref and exact resolved commit instead.
 
-    Run the sandbox gate in each app. It is fast, uses no credentials or
-    environment variables, and makes no network requests. All checks must PASS
+    Run the sandbox gate in each app. It is fast, uses the local institute setting and makes no network requests. All checks must PASS
     and exit 0:
 
     ```bash
-    .venv/bin/python selftest.py
+    CSIAPPS_INSTITUTE=csiontario .venv/bin/python selftest.py
     .venv/bin/python -m unittest discover -s tests -v
     ```
 
@@ -163,14 +161,14 @@ pushing; this supplements the deployed gate in step 4.
     For example, launch the Shiny dummy without credentials or live requests:
 
     ```bash
-    CSIAPPS_ENV=sandbox CSIAPPS_ACCESS_TOKEN= .venv/bin/shiny run --reload --port 8000 app.py
+    CSIAPPS_INSTITUTE=csiontario CSIAPPS_ENV=sandbox CSIAPPS_ACCESS_TOKEN= .venv/bin/shiny run --reload --port 8000 app.py
     ```
 
     For optional local live validation, configure the OAuth client and its
     exact local redirect URL, then launch:
 
     ```bash
-    CSIAPPS_ENV=production .venv/bin/shiny run --reload --port 8000 app.py
+    CSIAPPS_INSTITUTE=csiontario CSIAPPS_ENV=production .venv/bin/shiny run --reload --port 8000 app.py
     ```
 
     After login, the live board uses the browser's session token. The sandbox
@@ -283,7 +281,7 @@ deployed dummy apps at the unreleased code and redeploy them.
     `csiapps` moves — it records a checksum per file.
 
     !!! info "Deployment settings are configured once, on the content"
-        The seven environment variables from `.Renviron.example` live in the
+        The environment variables from `.Renviron.example` live in the
         Connect Cloud content's **Variables** panel — nothing carries over from
         a local `.Renviron`, which is gitignored and not in the repo.
         `CSIAPPS_REDIRECT_URI` must be the *deployed* URL and registered as an
@@ -336,6 +334,12 @@ deployed dummy apps at the unreleased code and redeploy them.
 Open the deployed app and confirm: login returns "Signed in as …", both
 self-test boards are green in production, Registry shows real orgs/athletes, and
 the Warehouse round-trip works.
+
+Before the staged rollout, set `CSIAPPS_INSTITUTE` in each canary’s Connect
+Cloud Variables panel to match its OAuth client. In R Shiny, the Sandbox board
+shows the running configuration and four isolated cases. Each row reports the
+inputs, the result, and the package source. The isolated checks run in fresh
+processes so the app keeps its configured institute.
 
 **Green on the deployed dummy apps ⇒ the change is safe to make official.**
 

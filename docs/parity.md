@@ -13,7 +13,7 @@ below and under [Intentional divergences](#intentional-divergences).
 
 | Capability | R | Python |
 |---|---|---|
-| Set the target institute | `set_institute()` | `set_institute()` |
+| Set the target institute | `CSIAPPS_INSTITUTE` environment variable | `CSIAPPS_INSTITUTE` environment variable |
 | Check whether sandbox mode is on | `is_sandbox_mode()` | `is_sandbox_mode()` |
 | Force sandbox mode on/off | `options(csiapps.sandbox = )` | `set_sandbox_mode()` |
 | Check auth environment / secrets | `check_secrets()` | `check_secrets()` |

@@ -42,20 +42,19 @@ if __name__ == "__main__":
 ```
 
 To bring it into the CSIAPPS ecosystem you add two calls — `attach()` and
-`layout_wrapper()` — plus the usual `set_institute()` / `check_secrets()` setup.
+`layout_wrapper()`. Set `CSIAPPS_INSTITUTE` in the app environment and call
+`check_secrets()` during startup.
 
 ## Add the CSIAPPS wrapper
 
-### 1. `set_institute()` and `check_secrets()`
+### 1. Configure the institute and check secrets
 
-Same as any csiapps app: choose the institute internal API calls target, then
-fail fast on a misconfigured deployment.
+Set `CSIAPPS_INSTITUTE` before running the app. The variable selects the
+institute for OAuth, API calls, and branding. Call `check_secrets()` to validate
+the configuration.
 
 ```python
 import csiapps
-
-# "csiontario", "csiatlantic", or "csipacific" (the default)
-csiapps.set_institute("csiontario")
 
 # outside sandbox mode this raises if a required variable is missing
 csiapps.check_secrets(verbose=True)
@@ -159,7 +158,6 @@ import csiapps
 from csiapps.dash import attach, layout_wrapper
 from dash import Dash, Input, Output, callback, dash_table, dcc, html
 
-csiapps.set_institute("csiontario")
 csiapps.check_secrets(verbose=True)
 
 # Seed local data only in sandbox mode.
@@ -219,7 +217,6 @@ the local dummy registry instead of the API. Seed it once at startup:
 import csiapps
 from csiapps.dash import attach, layout_wrapper
 
-csiapps.set_institute("csiontario")
 csiapps.create_sport_org("Rowing Canada", id=100)
 csiapps.create_profile(5, 100)
 
@@ -232,6 +229,7 @@ Run the app locally after seeding the sandbox:
 
 ```bash
 export CSIAPPS_ENV=sandbox
+export CSIAPPS_INSTITUTE=csiontario
 export CSIAPPS_ACCESS_TOKEN=your-dev-access-token
 python app.py
 ```
@@ -257,6 +255,7 @@ in the deployment environment:
 
 ```text
 CSIAPPS_ENV=production
+CSIAPPS_INSTITUTE=csiontario
 CSIAPPS_CLIENT_ID=...
 CSIAPPS_CLIENT_SECRET=...
 CSIAPPS_REDIRECT_URI=https://your-app.example.ca/redirect

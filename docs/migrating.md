@@ -90,13 +90,14 @@ by name:
 
 ## Before and after
 
+When deploying with the current package, set `CSIAPPS_INSTITUTE` in the app
+environment before launch.
+
 === "Before (≤ 0.2.x)"
 
     ```python
     from shiny import App, reactive, render, ui
     import csiapps
-
-    csiapps.set_institute("csiontario")
 
     app_ui = csiapps.ui_wrapper(
         ui.input_select("org", "Organisation", choices={}),
@@ -118,8 +119,6 @@ by name:
     import csiapps
     from csiapps.shiny import ui_wrapper, server_wrapper
 
-    csiapps.set_institute("csiontario")
-
     app_ui = ui_wrapper(
         ui.input_select("org", "Organisation", choices={}),
         ui.output_ui("athletes"),
@@ -140,7 +139,7 @@ before.
 ## What did not change in 0.3.0
 
 - **The core API.** `make_request`, `fetch_org_options`, `fetch_profiles`,
-  `fetch_profile`, `flatten_profile`, `token_ready`, `set_institute`,
+  `fetch_profile`, `flatten_profile`, `token_ready`,
   `set_sandbox_mode`, `is_sandbox_mode`, and the sandbox CRUD helpers are all
   still imported from the top-level `csiapps` package, with identical behaviour.
 - **Sandbox mode is still the default**, and the per-session token gating that

@@ -425,7 +425,9 @@ Sandbox state lasts only for the session.
 
 ## A complete end-to-end example
 
-Registration and warehouse workflows in one script, all local, no network:
+Registration and warehouse workflows in a local script follow below. For the
+optional real `/me` lookup, set `CSIAPPS_INSTITUTE` in the environment to the
+institute that issued your token.
 
 === "R"
 
@@ -434,7 +436,6 @@ Registration and warehouse workflows in one script, all local, no network:
 
     # 1. (Optional) simulate login for a wrapped app's /me header
     Sys.setenv(CSIAPPS_ACCESS_TOKEN = "your-dev-access-token")
-    set_institute("csiontario")
     check_secrets()
 
     # 2. Point the app at a placeholder source
@@ -487,7 +488,6 @@ Registration and warehouse workflows in one script, all local, no network:
 
     # 1. (Optional) simulate login for a wrapped app's /me header
     os.environ["CSIAPPS_ACCESS_TOKEN"] = "your-dev-access-token"
-    csiapps.set_institute("csiontario")
     csiapps.check_secrets()
 
     # 2. Point the app at a placeholder source

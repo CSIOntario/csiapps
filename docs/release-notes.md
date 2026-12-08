@@ -1,5 +1,23 @@
 # Release notes
 
+## Institute configuration in R 0.3.1 and Python 0.6.1
+
+- [R GitHub release v0.3.1](https://github.com/CSIOntario/csiapps-r/releases/tag/v0.3.1)
+  pins the commit validated on the R canaries, `69cbc16`.
+- [Python GitHub release v0.6.1](https://github.com/CSIOntario/csiapps-py/releases/tag/v0.6.1)
+  pins the commit validated on the Python canaries, `d677708`.
+
+Set `CSIAPPS_INSTITUTE` before starting an app. It selects the institute's
+OAuth and API host and the app branding. The supported values are
+`csipacific`, `csiontario`, and `csiatlantic`. If the package cannot resolve a
+valid institute, it reports how to set the variable before making a request.
+
+Match the institute to the app's existing OAuth registration before adopting
+the release. Configure it separately for each deployment of shared source.
+Authenticated Quarto documents should upgrade the package and the shared
+extension together. See the [Quarto setup guide](quarto-docs.md) for the
+required versions.
+
 ## R 0.3.0
 
 Released December 7, 2026 as [GitHub release v0.3.0](https://github.com/CSIOntario/csiapps-r/releases/tag/v0.3.0).

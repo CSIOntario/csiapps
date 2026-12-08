@@ -10,7 +10,10 @@ how the two map onto each other, see the [parity checklist](parity.md).
 
 ## Configuration
 
-::: csiapps.config.set_institute
+Set `CSIAPPS_INSTITUTE` in the deployment or local process environment. The
+accepted values are `csipacific`, `csiontario`, and `csiatlantic`. Set it before
+starting the app or making live API calls.
+
 ::: csiapps.config.is_sandbox_mode
 ::: csiapps.config.set_sandbox_mode
 
@@ -69,3 +72,5 @@ Import this from `csiapps.quarto` (requires the `csiapps[quarto]` extra).
 See [Quarto documents](quarto-docs.md).
 
 ::: csiapps.quarto.quarto_setup
+    options:
+      show_source: false

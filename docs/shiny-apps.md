@@ -91,31 +91,19 @@ To bring this app into the CSIAPPS ecosystem, add the wrapper calls below.
 
 ## Add the CSIAPPS wrapper
 
-### 1. `set_institute()`
+### 1. Set `CSIAPPS_INSTITUTE`
 
-Specify which institute internal API calls (such as authentication redirects)
-target:
-
-=== "R"
-
-    ```r
-    # "csiontario", "csiatlantic", or "csipacific" (the default)
-    set_institute("csiontario")
-    ```
-
-=== "Python"
-
-    ```python
-    # "csiontario", "csiatlantic", or "csipacific" (the default)
-    csiapps.set_institute("csiontario")
-    ```
+Set the institute in the environment before starting the app. For example,
+add `CSIAPPS_INSTITUTE=csiontario` in the deployment settings or export it in
+your local shell. The accepted values are `csipacific`, `csiontario`, and
+`csiatlantic`. The institute selects the OAuth and API host and the app branding.
 
 ### 2. `check_secrets()`
 
 Confirm the required environment variables are set. Pass `verbose=True` to print
 the values being checked (secrets masked). Outside sandbox mode it raises if a
-required variable is missing, which makes it useful for debugging; in sandbox
-mode it never raises and simply reports whether an access token was found.
+required OAuth setting is missing. In sandbox mode it reports whether an
+access token was found. It validates `CSIAPPS_INSTITUTE` in either mode.
 
 === "R"
 
@@ -296,7 +284,6 @@ reactive context, re-fires the guard automatically once login completes.
     library(shiny)
     library(csiapps)
 
-    set_institute("csiontario")
     check_secrets()
 
     global_wrapper({
@@ -330,7 +317,6 @@ reactive context, re-fires the guard automatically once login completes.
     import csiapps
     from csiapps.shiny import ui_wrapper, server_wrapper
 
-    csiapps.set_institute("csiontario")
     csiapps.check_secrets()
     waiting = [43, 45, 50, 52, 56, 60, 65, 70, 75, 80]
 
@@ -367,6 +353,7 @@ the browser to CSIAPPS to authenticate, it seeds the session from the
 
     ```text
     CSIAPPS_ENV=sandbox
+    CSIAPPS_INSTITUTE=csiontario
     CSIAPPS_ACCESS_TOKEN=your-dev-access-token
     ```
 
@@ -376,6 +363,7 @@ the browser to CSIAPPS to authenticate, it seeds the session from the
 
     ```bash
     export CSIAPPS_ENV=sandbox
+    export CSIAPPS_INSTITUTE=csiontario
     export CSIAPPS_ACCESS_TOKEN=your-dev-access-token
     shiny run --reload app.py
     ```
@@ -391,7 +379,7 @@ unauthenticated notice.
     Sandbox mode never touches real client data. Warehouse calls made through
     `make_request()` are emulated locally, and registration reads
     (`fetch_org_options()`, `fetch_profiles()`) come from the local dummy
-    registry. Only `/me` uses your real token — call `set_institute()` to match
+    registry. Only `/me` uses your real token — set `CSIAPPS_INSTITUTE` to match
     the institute that issued it, or that lookup is rejected.
 
 ## Production configuration
@@ -400,6 +388,7 @@ The app code does not change between environments. Set these variables in the
 deployment environment:
 
 - `CSIAPPS_ENV=production`
+- `CSIAPPS_INSTITUTE`, for example `csiontario`
 - `CSIAPPS_CLIENT_ID`
 - `CSIAPPS_CLIENT_SECRET`
 - `CSIAPPS_REDIRECT_URI`

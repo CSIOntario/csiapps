@@ -32,14 +32,12 @@ dashboard()
 
 ## Add the CSIAPPS wrapper
 
-Import `page_wrapper()`, select the institute, and pass the app-specific
-callable to the wrapper:
+Set `CSIAPPS_INSTITUTE` in the environment before running Streamlit. Import
+`page_wrapper()` and pass it the app-specific callable:
 
 ```python
-import csiapps
 from csiapps.streamlit import page_wrapper
 
-csiapps.set_institute("csiontario")
 page_wrapper(dashboard)
 ```
 
@@ -89,7 +87,6 @@ import streamlit as st
 import csiapps
 from csiapps.streamlit import page_wrapper
 
-csiapps.set_institute("csiontario")
 csiapps.check_secrets()
 
 # Seed local data once. This block is skipped entirely in production.
@@ -141,6 +138,7 @@ locally with:
 
 ```bash
 export CSIAPPS_ENV=sandbox
+export CSIAPPS_INSTITUTE=csiontario
 export CSIAPPS_ACCESS_TOKEN=your-dev-access-token
 streamlit run app.py
 ```
@@ -157,6 +155,7 @@ Set these values as secret environment variables:
 
 ```text
 CSIAPPS_ENV=production
+CSIAPPS_INSTITUTE=csiontario
 CSIAPPS_CLIENT_ID=...
 CSIAPPS_CLIENT_SECRET=...
 CSIAPPS_REDIRECT_URI=https://your-streamlit-app.example/
